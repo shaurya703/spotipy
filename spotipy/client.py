@@ -2169,7 +2169,7 @@ class Spotify:
 
         """
 
-        uri = self._get_uri("track", uri)
+        uri = self._get_playlist_item_uri(uri)
 
         endpoint = f"me/player/queue?uri={uri}"
 

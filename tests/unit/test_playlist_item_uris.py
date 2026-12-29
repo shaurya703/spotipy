@@ -45,6 +45,11 @@ class PlaylistItemUrisTest(unittest.TestCase):
         self.assertEqual(self.payload(), {"items": [
             {"uri": uri, "positions": [i]} for i, uri in enumerate(self.URIS)]})
 
+    def test_add_to_queue(self):
+        for item, uri in zip(self.ITEMS, self.URIS):
+            self.sp.add_to_queue(item)
+            self.assertEqual(self.call.call_args[0][1], f"me/player/queue?uri={uri}")
+
     def test_other_urls_are_still_refused(self):
         with self.assertRaises(SpotifyException):
             self.sp.playlist_add_items(
